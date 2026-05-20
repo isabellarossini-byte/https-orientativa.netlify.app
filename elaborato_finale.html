@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Non dimenticare è un atto rivoluzionario</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;1,300&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1008;
+    --parchment: #f5efe3;
+    --aged: #e8dcc8;
+    --rust: #8b2e0f;
+    --gold: #b8860b;
+    --ash: #6b6355;
+    --red: #c0392b;
+    --olive: #4a4a2a;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--parchment);
+    color: var(--ink);
+    font-family: 'Source Serif 4', serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── COVER ── */
+  #cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: var(--ink);
+    overflow: hidden;
+    padding: 4rem 2rem;
+  }
+
+  #cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 60% 40%, #3a1c0a 0%, #0d0905 60%);
+  }
+
+  .grain {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+    pointer-events: none;
+    opacity: 0.4;
+  }
+
+  .flame-container {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 2.5rem;
+  }
+
+  .flame {
+    width: 2px;
+    height: 60px;
+    background: linear-gradient(to top, #ff8c00, #ffd700, transparent);
+    margin: 0 auto;
+    border-radius: 50% 50% 0 0;
+    box-shadow: 0 0 20px 8px rgba(255, 180, 0, 0.3), 0 0 40px 16px rgba(255, 100, 0, 0.15);
+    animation: flicker 2.4s ease-in-out infinite alternate;
+    transform-origin: bottom center;
+  }
+
+  .flame::after {
+    content: '';
+    display: block;
+    width: 8px;
+    height: 8px;
+    background: #ffd700;
+    border-radius: 50%;
+    margin: -4px auto 0;
+    box-shadow: 0 0 12px 4px rgba(255, 215, 0, 0.6);
+  }
+
+  @keyframes flicker {
+    0%   { transform: scaleX(1) scaleY(1) rotate(-1deg); opacity: 0.9; }
+    30%  { transform: scaleX(0.8) scaleY(1.1) rotate(1.5deg); opacity: 1; }
+    60%  { transform: scaleX(1.1) scaleY(0.95) rotate(-0.5deg); opacity: 0.85; }
+    100% { transform: scaleX(0.9) scaleY(1.05) rotate(1deg); opacity: 0.95; }
+  }
+
+  .cover-label {
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: #b8a070;
+    position: relative;
+    z-index: 2;
+    margin-bottom: 1.5rem;
+  }
+
+  .cover-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 6vw, 4.5rem);
+    color: #f5efe3;
+    text-align: center;
+    line-height: 1.15;
+    position: relative;
+    z-index: 2;
+    max-width: 820px;
+  }
+
+  .cover-title em {
+    display: block;
+    font-style: italic;
+    color: #d4a855;
+  }
+
+  .cover-subtitle {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: #a08860;
+    margin-top: 1.5rem;
+    text-align: center;
+    max-width: 500px;
+    line-height: 1.7;
+    position: relative;
+    z-index: 2;
+  }
+
+  .divider-gold {
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #b8860b, transparent);
+    margin: 2rem auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  .cover-meta {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: #6b5f4a;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    color: #6b5f4a;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    animation: pulse 2s ease-in-out infinite;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .scroll-arrow {
+    width: 1px;
+    height: 30px;
+    background: linear-gradient(to bottom, #6b5f4a, transparent);
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.9; }
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 5rem 2.5rem;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .section-tag {
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--ash);
+    margin-bottom: 1rem;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    line-height: 1.2;
+    margin-bottom: 1.8rem;
+    color: var(--ink);
+  }
+
+  h2 .accent {
+    color: var(--rust);
+    font-style: italic;
+  }
+
+  p {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: #2e2416;
+    margin-bottom: 1.3rem;
+  }
+
+  /* ── QUOTE ── */
+  blockquote {
+    border-left: 3px solid var(--gold);
+    padding: 1.2rem 0 1.2rem 2rem;
+    margin: 2.5rem 0;
+    position: relative;
+  }
+
+  blockquote::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    color: var(--aged);
+    position: absolute;
+    top: -1.5rem;
+    left: 0.8rem;
+    line-height: 1;
+  }
+
+  blockquote p {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--rust);
+    margin-bottom: 0.5rem;
+  }
+
+  blockquote cite {
+    font-size: 0.8rem;
+    color: var(--ash);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── LUOGHI ── */
+  .luoghi-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin: 2.5rem 0;
+  }
+
+  @media (max-width: 600px) {
+    .luoghi-grid { grid-template-columns: 1fr; }
+  }
+
+  .luogo-card {
+    background: var(--aged);
+    border: 1px solid #d4c8b0;
+    padding: 1.8rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .luogo-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--rust);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+
+  .luogo-card:hover::after { transform: scaleX(1); }
+
+  .luogo-card .anno {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--ash);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .luogo-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    margin-bottom: 0.8rem;
+    color: var(--ink);
+  }
+
+  .luogo-card p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    margin: 0;
+    color: #3a2e1e;
+  }
+
+  .luogo-card .vittime {
+    display: inline-block;
+    margin-top: 1rem;
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    color: var(--rust);
+    border-top: 1px solid #c4b89a;
+    padding-top: 0.8rem;
+    width: 100%;
+  }
+
+  /* ── ARTICOLI COSTITUZIONE ── */
+  .costituzione-list {
+    margin: 2rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .art-item {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 1.2rem;
+    align-items: start;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid var(--aged);
+  }
+
+  .art-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    line-height: 1;
+    text-align: center;
+  }
+
+  .art-number span {
+    display: block;
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ash);
+    margin-top: 0.2rem;
+  }
+
+  .art-content h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    margin-bottom: 0.4rem;
+    color: var(--rust);
+  }
+
+  .art-content p {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    margin: 0;
+    color: #3a2e1e;
+  }
+
+  /* ── RIFLESSIONE ── */
+  #riflessione {
+    background: var(--ink);
+    max-width: 100%;
+    padding: 5rem 2.5rem;
+  }
+
+  #riflessione-inner {
+    max-width: 820px;
+    margin: 0 auto;
+  }
+
+  #riflessione .section-tag { color: #6b5f4a; }
+  #riflessione h2 { color: #f5efe3; }
+  #riflessione h2 .accent { color: #d4a855; }
+  #riflessione p { color: #c8b99a; }
+
+  #riflessione blockquote {
+    border-left-color: #d4a855;
+  }
+  #riflessione blockquote::before { color: #3a2e1e; }
+  #riflessione blockquote p { color: #d4a855; }
+  #riflessione blockquote cite { color: #6b5f4a; }
+
+  /* ── DISCIPLINE ── */
+  .discipline-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 1.5rem 0;
+  }
+
+  .tag {
+    border: 1px solid var(--rust);
+    color: var(--rust);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.9rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    background: var(--aged);
+    border-top: 1px solid #d4c8b0;
+  }
+
+  footer p {
+    font-size: 0.8rem;
+    color: var(--ash);
+    margin: 0;
+    letter-spacing: 0.15em;
+  }
+
+  footer .signature {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+
+  /* ── SEPARATOR ── */
+  .sep {
+    text-align: center;
+    color: var(--gold);
+    letter-spacing: 0.5em;
+    font-size: 0.7rem;
+    margin: 1rem 0 2rem;
+    opacity: 0.5;
+  }
+
+  /* ── HIGHLIGHT BOX ── */
+  .highlight {
+    background: var(--aged);
+    border: 1px solid #d4c8b0;
+    border-left: 4px solid var(--rust);
+    padding: 1.5rem 1.8rem;
+    margin: 2rem 0;
+  }
+
+  .highlight p {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    margin: 0;
+    color: var(--ink);
+  }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+    margin: 2rem 0;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--rust), transparent);
+  }
+
+  .tl-item {
+    position: relative;
+    margin-bottom: 2rem;
+    padding-left: 1.5rem;
+  }
+
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -2.38rem;
+    top: 0.4rem;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--rust);
+    box-shadow: 0 0 0 3px var(--parchment), 0 0 0 4px var(--rust);
+  }
+
+  .tl-year {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--ash);
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+
+  .tl-item h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .tl-item p {
+    font-size: 0.9rem;
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  /* nav */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(26,16,8,0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(184,134,11,0.2);
+    transform: translateY(-100%);
+    transition: transform 0.4s ease;
+  }
+
+  nav.show { transform: translateY(0); }
+
+  nav .nav-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.85rem;
+    color: #b8a070;
+    font-style: italic;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+  }
+
+  nav ul li a {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #6b5f4a;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  nav ul li a:hover { color: #d4a855; }
+
+  @media (max-width: 600px) {
+    nav ul { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <span class="nav-title">Non dimenticare è un atto rivoluzionario</span>
+  <ul>
+    <li><a href="#introduzione">Introduzione</a></li>
+    <li><a href="#luoghi">I Luoghi</a></li>
+    <li><a href="#storia">Storia</a></li>
+    <li><a href="#costituzione">Costituzione</a></li>
+    <li><a href="#riflessione">Riflessione</a></li>
+  </ul>
+</nav>
+
+<!-- COVER -->
+<div id="cover">
+  <div class="grain"></div>
+
+  <div class="flame-container">
+    <div class="flame"></div>
+  </div>
+
+  <div class="cover-label">Elaborato finale · Didattica Orientativa · Classe V</div>
+
+  <h1 class="cover-title">
+    Non dimenticare
+    <em>è un atto rivoluzionario</em>
+  </h1>
+
+  <div class="divider-gold"></div>
+
+  <p class="cover-subtitle">
+    Resistenza e Shoah tra storia, memoria e Costituzione.<br>
+    Un percorso che inizia nel silenzio di Monte Sole e arriva fino a noi.
+  </p>
+
+  <div class="divider-gold"></div>
+
+  <p class="cover-meta">Modulo di Didattica Orientativa &nbsp;·&nbsp; a.s. 2024–2025</p>
+
+  <div class="scroll-hint">
+    <span>Scorri</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</div>
+
+<!-- INTRODUZIONE -->
+<section id="introduzione">
+  <div class="section-tag">I · Introduzione</div>
+  <h2>Perché ancora <span class="accent">oggi</span> dobbiamo ricordare</h2>
+
+  <p>
+    Ci sono luoghi che non si dimenticano. Non perché siano belli, non perché trasmettano pace — ma perché ti tolgono il respiro nel modo più onesto possibile. Monte Sole, a Marzabotto, è uno di quei luoghi. Lo è anche il Mausoleo delle Fosse Ardeatine, a Roma. Ci sono stata, in entrambi i posti, in momenti diversi della mia vita scolastica, e ogni volta ho portato a casa qualcosa che non riesco a spiegare solo con le parole che ho imparato sui libri.
+  </p>
+
+  <p>
+    Questo elaborato non è un riassunto della storia. È il racconto di come la storia mi ha raggiunta — attraverso una scalinata, attraverso un numero inciso nella pietra, attraverso il silenzio di una foresta in cui erano stati uccisi bambini. È un tentativo di mettere insieme i pezzi: la memoria, la Costituzione, le discipline che ho studiato, e infine me stessa, che tra qualche settimana finisco il liceo e porto tutto questo con me.
+  </p>
+
+  <div class="highlight">
+    <p>
+      "La memoria non è uno sguardo indietro. È uno strumento per guardare avanti con gli occhi aperti."
+    </p>
+  </div>
+
+  <div class="discipline-tags">
+    <span class="tag">Storia</span>
+    <span class="tag">Educazione Civica</span>
+    <span class="tag">Italiano</span>
+    <span class="tag">Filosofia</span>
+    <span class="tag">Arte</span>
+  </div>
+</section>
+
+<!-- LUOGHI -->
+<section id="luoghi">
+  <div class="section-tag">II · I Luoghi della Memoria</div>
+  <h2>Dove la storia <span class="accent">si tocca</span> con mano</h2>
+
+  <p>
+    In tre anni ci sono state tre esperienze che hanno costruito, mattone dopo mattone, quello che oggi sono in grado di capire. Non è stata solo conoscenza: è stato un incontro fisico con ciò che altrimenti rischia di restare astratto.
+  </p>
+
+  <div class="luoghi-grid">
+    <div class="luogo-card">
+      <div class="anno">29 settembre 1944</div>
+      <h3>Monte Sole — Marzabotto</h3>
+      <p>
+        Il massacro di Marzabotto fu una delle stragi nazifasciste più gravi compiute in Europa occidentale. Le SS del Maggiore Walter Reder uccisero in quattro giorni quasi l'intera popolazione civile del territorio collinare tra il Reno e il Setta, tra cui 216 bambini.
+      </p>
+      <span class="vittime">770 vittime civili accertate · Medaglia d'Oro al Valor Militare</span>
+    </div>
+
+    <div class="luogo-card">
+      <div class="anno">24 marzo 1944</div>
+      <h3>Fosse Ardeatine — Roma</h3>
+      <p>
+        In rappresaglia all'attacco partigiano di via Rasella, i nazisti fucilarono 335 civili e militari italiani nelle cave ardeatine fuori Roma. Nessuno dei prigionieri era direttamente coinvolto nell'attentato. Furono scelti e uccisi in meno di 24 ore.
+      </p>
+      <span class="vittime">335 vittime · prima strage di massa nazista a Roma</span>
+    </div>
+
+    <div class="luogo-card">
+      <div class="anno">1940–1945</div>
+      <h3>I Campi — La Shoah</h3>
+      <p>
+        L'annientamento sistematico di sei milioni di ebrei europei è il crimine più documentato e più difficile da comprendere della storia moderna. Auschwitz, Treblinka, Sobibor: nomi che sono diventati sinonimi di un orrore pianificato con precisione burocratica e indifferenza industriale.
+      </p>
+      <span class="vittime">6 milioni di ebrei · più di 11 milioni di vittime totali</span>
+    </div>
+
+    <div class="luogo-card">
+      <div class="anno">Gennaio 2025</div>
+      <h3>Giornata della Memoria — A Scuola</h3>
+      <p>
+        Quest'anno il 27 gennaio non è stato solo una data sul calendario. È stata un'occasione per incontrarsi, leggere testimonianze, ascoltare chi non c'è più attraverso le parole di chi ha raccolto la loro voce. La memoria è anche questo: un gesto ripetuto ogni anno, volontariamente, nonostante tutto.
+      </p>
+      <span class="vittime">Istituita in Italia con legge n. 211 del 20 luglio 2000</span>
+    </div>
+  </div>
+
+  <blockquote>
+    <p>Se comprendere è impossibile, conoscere è necessario.</p>
+    <cite>— Primo Levi, I sommersi e i salvati</cite>
+  </blockquote>
+</section>
+
+<!-- STORIA -->
+<section id="storia">
+  <div class="section-tag">III · Storia e Resistenza</div>
+  <h2>Chi ha scelto di <span class="accent">resistere</span></h2>
+
+  <p>
+    La Resistenza italiana non è stata un movimento omogeneo. Era fatto di comunisti e monarchici, di cattolici e liberali, di giovani che avevano vent'anni e di anziani che si ricordavano ancora la Prima Guerra Mondiale. Li univa una scelta: dire no. Una scelta che, in quel contesto, poteva costare la vita.
+  </p>
+
+  <p>
+    Quello che ho capito studiando questi anni è che la Resistenza non si può capire senza capire prima cosa voleva dire vivere sotto il regime fascista e poi sotto l'occupazione nazista. Voleva dire delazioni tra vicini, rastrellamenti all'alba, bambini nascosti in cantina, e la paura — costante, fisica — di fare la cosa sbagliata.
+  </p>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">1938</div>
+      <h4>Le Leggi Razziali in Italia</h4>
+      <p>Il regime fascista approva le leggi che escludono gli ebrei dalla vita pubblica, dall'istruzione, dalle professioni. Un preludio alla persecuzione.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">8 settembre 1943</div>
+      <h4>L'Armistizio e la scelta</h4>
+      <p>Dopo l'armistizio, l'Italia si divide. Molti soldati italiani vengono catturati dai tedeschi. Nascono le prime formazioni partigiane sulle montagne.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">Autunno 1943</div>
+      <h4>I rastrellamenti degli ebrei italiani</h4>
+      <p>Il 16 ottobre 1943 il ghetto di Roma viene rastrellato. Più di mille persone vengono deportate ad Auschwitz. Solo 15 torneranno.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1943–1945</div>
+      <h4>La Resistenza armata e civile</h4>
+      <p>I partigiani combattono nelle montagne, nelle città, nelle fabbriche. Accanto a loro, migliaia di persone comuni salvano ebrei, nascondono fuggiaschi, stampano giornali clandestini.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">25 aprile 1945</div>
+      <h4>La Liberazione</h4>
+      <p>L'Italia liberata rinasce dal basso, portando con sé le ferite e i valori di chi aveva resistito. Quella data diventerà il fondamento morale della nuova Repubblica.</p>
+    </div>
+  </div>
+
+  <p>
+    Pensare ai partigiani di Monte Sole, che presidiavano quel territorio sapendo di essere circondati, mi ha fatto riflettere su una cosa: il coraggio non è l'assenza di paura. È scegliere di fare la cosa giusta nonostante la paura. È una lezione che vale anche adesso, in contesti che non hanno nulla a che fare con la guerra, ma che richiedono comunque di stare dalla parte giusta.
+  </p>
+</section>
+
+<!-- COSTITUZIONE -->
+<section id="costituzione">
+  <div class="section-tag">IV · La Costituzione</div>
+  <h2>Le parole nate <span class="accent">dalla cenere</span></h2>
+
+  <p>
+    La Costituzione italiana è entrata in vigore il 1° gennaio 1948. Chi l'ha scritta aveva ancora i segni della guerra addosso — alcuni erano stati in prigione, altri in esilio, altri avevano perso familiari. Non è un testo scritto da accademici in biblioteca. È un testo scritto da persone che sapevano cosa succede quando certi diritti non esistono.
+  </p>
+
+  <p>
+    Questo è quello che ho capito guardando i luoghi che abbiamo visitato e poi aprendo la Costituzione: c'è un filo diretto tra le Fosse Ardeatine e l'articolo 13, tra Auschwitz e l'articolo 3, tra Marzabotto e l'articolo 11. Ogni parola di quel documento ha un contraltare di dolore che la giustifica.
+  </p>
+
+  <div class="costituzione-list">
+    <div class="art-item">
+      <div class="art-number">1<span>Art.</span></div>
+      <div class="art-content">
+        <h4>Il lavoro e la sovranità popolare</h4>
+        <p>L'Italia è una Repubblica democratica fondata sul lavoro. La sovranità appartiene al popolo. Dopo anni di dittatura, affermare che il potere non appartiene a un uomo solo è una rivoluzione silenziosa.</p>
+      </div>
+    </div>
+    <div class="art-item">
+      <div class="art-number">2<span>Art.</span></div>
+      <div class="art-content">
+        <h4>I diritti inviolabili dell'uomo</h4>
+        <p>La Repubblica riconosce e garantisce i diritti inviolabili dell'uomo. "Riconosce" — non "concede". Quei diritti esistono prima dello Stato. Sono stati negati, e per questo ora vengono riconosciuti esplicitamente.</p>
+      </div>
+    </div>
+    <div class="art-item">
+      <div class="art-number">3<span>Art.</span></div>
+      <div class="art-content">
+        <h4>L'uguaglianza</h4>
+        <p>Tutti i cittadini hanno pari dignità sociale, senza distinzione di sesso, razza, lingua, religione. Ogni parola di questo articolo è la risposta diretta a qualcosa che era successo: le leggi razziali, le discriminazioni, la gerarchia tra esseri umani costruita dal fascismo.</p>
+      </div>
+    </div>
+    <div class="art-item">
+      <div class="art-number">11<span>Art.</span></div>
+      <div class="art-content">
+        <h4>Il ripudio della guerra</h4>
+        <p>L'Italia ripudia la guerra come strumento di offesa alla libertà degli altri popoli. Un paese che aveva vissuto la guerra, che ne aveva visto la distruzione, sceglie di scrivere nella sua legge fondamentale che non la farà mai per aggredire qualcun altro.</p>
+      </div>
+    </div>
+    <div class="art-item">
+      <div class="art-number">13<span>Art.</span></div>
+      <div class="art-content">
+        <h4>La libertà personale</h4>
+        <p>La libertà personale è inviolabile. Non è ammessa forma alcuna di detenzione senza atto motivato dell'autorità giudiziaria. Una risposta diretta ai rastrellamenti notturni, alle deportazioni senza processo, all'arbitrio del regime.</p>
+      </div>
+    </div>
+  </div>
+
+  <blockquote>
+    <p>La Costituzione non è una legge come le altre. È il patto che abbiamo fatto tra noi per non tornare a essere quello che eravamo stati.</p>
+    <cite>— Piero Calamandrei, discorso agli studenti milanesi, 1955</cite>
+  </blockquote>
+</section>
+
+<!-- RIFLESSIONE -->
+<section id="riflessione">
+  <div id="riflessione-inner">
+    <div class="section-tag">V · Riflessione Personale</div>
+    <h2>Cosa mi porto <span class="accent">via da qui</span></h2>
+
+    <p>
+      Finire il liceo con un elaborato su questi temi non è una coincidenza. Penso che sia giusto così. Perché se c'è una cosa che ho imparato in questi tre anni — da Marzabotto a Roma, dai libri alle testimonianze, dalle lezioni alle visite — è che la storia non è un racconto sul passato. È un avvertimento per il presente.
+    </p>
+
+    <p>
+      A Marzabotto ero più giovane. Non riuscivo ancora a fare domande. Me ne stavo in silenzio sulla collina a guardare le rovine di quella chiesa e pensavo: come è possibile? Come si fa a uccidere dei bambini? E poi pensavo alla risposta, che non è una risposta ma è l'unica cosa che ho: si fa quando prima si è deciso che quei bambini non erano bambini come gli altri. Quando si è costruita una gerarchia tra esseri umani. Quando si è insegnato a non guardarli negli occhi.
+    </p>
+
+    <p>
+      Alle Fosse Ardeatine, invece, mi ha colpito altro. I nomi. Ci sono 335 targhe, una per ogni vittima, con nome, cognome, età, professione. Il più giovane aveva 15 anni. Il più anziano 74. C'erano medici, operai, professori, un musicista. Erano persone normali che avevano fatto cose normali — vivere, lavorare, amare — e per questo erano state scelte per morire.
+    </p>
+
+    <div class="highlight">
+      <p>
+        La cosa più difficile non è capire il male. È capire l'indifferenza di chi lo ha lasciato fare.
+      </p>
+    </div>
+
+    <p>
+      Ecco perché penso che la memoria non sia solo un dovere morale. È un atto politico, nel senso più serio della parola. Ricordare significa scegliere da che parte stare. Significa non rimanere indifferenti quando si vede qualcuno trattato come meno che umano — anche oggi, anche qui, anche in forme che non sembrano drammatiche ma lo sono.
+    </p>
+
+    <p>
+      La Costituzione mi ha aiutata a capire una cosa: quei valori non erano scontati. Sono stati scelti, conquistati, scritti con le mani che ancora tremavano. E ogni volta che leggo l'articolo 3 — "tutti i cittadini hanno pari dignità sociale" — penso che dietro quelle parole ci sono i corpi di Marzabotto, i nomi alle Fosse Ardeatine, i numeri tatuati sui polsi ad Auschwitz.
+    </p>
+
+    <p>
+      Finisco il liceo portando con me una responsabilità che prima non sapevo di avere. Non devo solo sapere cosa è successo. Devo fare in modo che quello che ho capito cambi il modo in cui guardo il mondo. La memoria senza conseguenze è solo nostalgia. La memoria vera ti obbliga a fare qualcosa.
+    </p>
+
+    <blockquote>
+      <p>Voi che vivete sicuri nelle vostre tiepide case... considerate se questo è un uomo.</p>
+      <cite>— Primo Levi, Se questo è un uomo (1947)</cite>
+    </blockquote>
+
+    <p>
+      Sì. È un uomo. Era un uomo. È sempre stato un uomo. E non dimenticarlo — in ogni epoca, in ogni contesto — è l'unica rivoluzione che non finisce mai.
+    </p>
+  </div>
+</section>
+
+<!-- FONTI -->
+<section id="fonti">
+  <div class="section-tag">VI · Fonti e Materiali</div>
+  <h2>Per <span class="accent">approfondire</span></h2>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">Letteratura</div>
+      <h4>Primo Levi — Se questo è un uomo (1947)</h4>
+      <p>Testimonianza fondamentale dell'esperienza di Auschwitz, scritta da un chimico torinese deportato nel 1944. Uno dei testi più lucidi e necessari sulla Shoah.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">Letteratura</div>
+      <h4>Primo Levi — I sommersi e i salvati (1986)</h4>
+      <p>L'ultimo grande lavoro di Levi, un'analisi filosofica e morale della violenza concentrazionaria.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">Documento</div>
+      <h4>Costituzione della Repubblica Italiana (1948)</h4>
+      <p>In particolare gli articoli 1, 2, 3, 10, 11, 13. Disponibile integralmente su governo.it</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">Luogo</div>
+      <h4>Sacrario Militare di Marzabotto — Monte Sole</h4>
+      <p>Visita d'istruzione effettuata nel corso del triennio. Documentazione fotografica e materiali forniti dai docenti.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">Luogo</div>
+      <h4>Mausoleo delle Fosse Ardeatine — Roma</h4>
+      <p>Visita d'istruzione, maggio 2025. Archivio fotografico personale e materiali distribuiti durante la visita guidata.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">Discorso</div>
+      <h4>Piero Calamandrei — Discorso agli studenti, Milano 1955</h4>
+      <p>Testo integrale disponibile sul sito della ANPI e in diverse antologie scolastiche.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="signature">Non dimenticare è un atto rivoluzionario</p>
+  <p>Elaborato finale · Modulo di Didattica Orientativa &nbsp;·&nbsp; a.s. 2024–2025</p>
+</footer>
+
+<script>
+  // Navbar show on scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > window.innerHeight * 0.6) {
+      navbar.classList.add('show');
+    } else {
+      navbar.classList.remove('show');
+    }
+  });
+
+  // Intersection Observer for fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('section').forEach(s => observer.observe(s));
+
+  // Riflessione section bg
+  const rifSec = document.getElementById('riflessione');
+  if (rifSec) {
+    rifSec.style.opacity = '0';
+    rifSec.style.transform = 'translateY(30px)';
+    rifSec.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+    const rifObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.05 });
+    rifObserver.observe(rifSec);
+  }
+</script>
+</body>
+</html>
